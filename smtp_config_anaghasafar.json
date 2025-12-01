@@ -1,0 +1,10 @@
+{
+  "host": "mail.anaghasafar.com",
+  "port": "465",
+  "username": "info@anaghasafar.com",
+  "password": "Uabiotech*2309",
+  "encryption": "SSL",
+  "imap_host": "mail.anaghasafar.com",
+  "imap_port": "995"
+}
+

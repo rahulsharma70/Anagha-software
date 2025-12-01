@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anagha Solutions Email Client</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --border: #e5e7eb;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: var(--gradient-2);
+            color: var(--white);
+            padding: 40px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 1.15em;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .header-badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--light-gray);
+            border-bottom: 2px solid var(--border);
+            padding: 0 20px;
+            gap: 5px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px 25px;
+            text-align: center;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: var(--gray);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .tab i {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+
+        .tab:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+
+        .tab.active {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-2);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px 50px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h2 {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tab-content h2 i {
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 6px;
+            color: var(--gray);
+            font-size: 0.85em;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: var(--gradient-2);
+            color: var(--white);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background: var(--gray);
+            color: var(--white);
+        }
+
+        .file-upload {
+            border: 3px dashed var(--primary-light);
+            border-radius: 16px;
+            padding: 60px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+        }
+
+        .file-upload:hover {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-icon {
+            font-size: 4em;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .preview-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .preview-table thead {
+            background: var(--gradient-2);
+            color: var(--white);
+        }
+
+        .preview-table th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .preview-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--white);
+        }
+
+        .preview-table tbody tr:hover {
+            background: var(--light-gray);
+        }
+
+        .preview-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .template-editor {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .editor-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-section textarea {
+            flex: 1;
+            min-height: 350px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .variable-hint {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .variable-hint code {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .status-panel {
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 30px;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .status-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-item span:first-child {
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .status-item span:last-child {
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 40px;
+            background: var(--light-gray);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-2);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.95em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .alert {
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #065f46;
+            border-left: 4px solid var(--success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #991b1b;
+            border-left: 4px solid var(--danger);
+        }
+
+        .alert-info {
+            background: rgba(99, 102, 241, 0.1);
+            color: #1e40af;
+            border-left: 4px solid var(--primary);
+        }
+
+        .logs-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .logs-table th {
+            background: var(--gradient-2);
+            color: var(--white);
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .logs-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logs-table tbody tr:hover {
+            background: var(--light-gray);
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #065f46;
+        }
+
+        .badge-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #991b1b;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .template-editor {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab {
+                flex: 1 1 50%;
+            }
+
+            .header {
+                padding: 30px 25px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .tab-content {
+                padding: 25px;
+            }
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .icon-box-primary {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <div>
+                        <h1>Anagha Solutions</h1>
+                        <p>Professional Email Client</p>
+                    </div>
+                </div>
+                <div class="header-badge">
+                    <i class="fas fa-shield-alt"></i> Secure & Reliable
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab(0)">
+                <i class="fas fa-file-upload"></i> Import Data
+            </button>
+            <button class="tab" onclick="switchTab(1)">
+                <i class="fas fa-cog"></i> SMTP Settings
+            </button>
+            <button class="tab" onclick="switchTab(2)">
+                <i class="fas fa-edit"></i> Compose Email
+            </button>
+            <button class="tab" onclick="switchTab(3)">
+                <i class="fas fa-paper-plane"></i> Send Emails
+            </button>
+            <button class="tab" onclick="switchTab(4)">
+                <i class="fas fa-chart-line"></i> Logs
+            </button>
+        </div>
+
+        <!-- Tab 1: Import Data -->
+        <div class="tab-content active" id="tab-0">
+            <h2><i class="fas fa-file-upload"></i> Import Email Data</h2>
+            
+            <!-- File Upload Section -->
+            <div class="card" style="margin-bottom: 30px;">
+                <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-file-excel icon-box icon-box-primary"></i>
+                    Upload CSV or Excel File
+                </h3>
+                <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                    <input type="file" id="fileInput" accept=".csv,.xlsx" onchange="handleFileUpload(event)">
+                    <div class="file-upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3 style="margin-bottom: 10px; color: var(--dark);">Click to Upload CSV or Excel File</h3>
+                    <p style="color: var(--gray); font-size: 0.95em;">Supported formats: .csv, .xlsx</p>
+                    <p style="color: var(--gray); font-size: 0.85em; margin-top: 8px;">
+                        <i class="fas fa-info-circle"></i> Your file must contain an 'email' column
+                    </p>
+                </div>
+                <div id="uploadStatus"></div>
+            </div>
+
+            <!-- Manual Entry Section -->
+            <div class="card">
+                <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-keyboard icon-box icon-box-primary"></i>
+                    Add Emails Manually
+                </h3>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Add Email Addresses</label>
+                    <textarea id="manualEmails" rows="5" placeholder="Enter email addresses (one per line or comma-separated)&#10;Example:&#10;john@example.com&#10;jane@example.com&#10;or: john@example.com, jane@example.com"></textarea>
+                    <small>You can enter emails one per line or separated by commas. Each email will be added with a default name.</small>
+                </div>
+                <div class="form-row" style="margin-top: 15px;">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Default Name (Optional)</label>
+                        <input type="text" id="defaultName" placeholder="e.g., Customer, Client, User">
+                        <small>This name will be used for all manually added emails if not specified</small>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Default Subject (Optional)</label>
+                        <input type="text" id="defaultSubject" placeholder="e.g., Newsletter, Update">
+                        <small>This subject will be used for all manually added emails if not specified</small>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 20px;">
+                    <button type="button" class="btn btn-success" onclick="addManualEmails()">
+                        <i class="fas fa-plus"></i> Add Emails
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="clearManualEmails()">
+                        <i class="fas fa-eraser"></i> Clear Input
+                    </button>
+                </div>
+                <div id="manualEmailsStatus" style="margin-top: 15px;"></div>
+            </div>
+
+            <!-- Data Preview Section -->
+            <div id="previewContainer" class="hidden" style="margin-top: 30px;">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="margin: 0; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-table icon-box icon-box-primary"></i>
+                            Data Preview
+                        </h3>
+                        <div>
+                            <span id="totalRecords" style="font-weight: 600; color: var(--primary);">0 records</span>
+                            <button type="button" class="btn btn-danger" onclick="clearAllData()" style="margin-left: 15px; padding: 8px 16px; font-size: 0.9em;">
+                                <i class="fas fa-trash"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="preview-table" id="previewTable"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: SMTP Settings -->
+        <div class="tab-content" id="tab-1">
+            <h2><i class="fas fa-cog"></i> SMTP Configuration</h2>
+            <div id="smtpAlert"></div>
+            <div class="card">
+                <form id="smtpForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-server"></i> SMTP Host *</label>
+                            <input type="text" id="smtpHost" placeholder="mail.anaghasafar.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-network-wired"></i> SMTP Port *</label>
+                            <input type="number" id="smtpPort" placeholder="465 or 587" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Username (Email) *</label>
+                            <input type="email" id="smtpUsername" placeholder="info@anaghasafar.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password *</label>
+                            <input type="password" id="smtpPassword" placeholder="Your password" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-shield-alt"></i> Encryption *</label>
+                            <select id="smtpEncryption" required>
+                                <option value="TLS">TLS</option>
+                                <option value="SSL">SSL</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-inbox"></i> IMAP Host (Optional)</label>
+                            <input type="text" id="imapHost" placeholder="mail.anaghasafar.com">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label><i class="fas fa-envelope"></i> Send Test Email (comma-separated emails)</label>
+                        <input type="text" id="testEmails" placeholder="email1@example.com, email2@example.com">
+                        <small>Enter email addresses to send a test email</small>
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-primary" onclick="testSMTPConnection()">
+                            <i class="fas fa-plug"></i> Test Connection
+                        </button>
+                        <button type="button" class="btn btn-success" onclick="saveSMTPConfig()">
+                            <i class="fas fa-save"></i> Save Configuration
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="sendTestEmail()">
+                            <i class="fas fa-paper-plane"></i> Send Test Email
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab 3: Compose Email -->
+        <div class="tab-content" id="tab-2">
+            <h2><i class="fas fa-edit"></i> Compose Email Template</h2>
+            <div class="variable-hint">
+                <strong><i class="fas fa-lightbulb"></i> Tip:</strong> Use variables like <code>{{name}}</code>, <code>{{email}}</code>, or any column name from your CSV/Excel file wrapped in double curly braces.
+            </div>
+            <div class="card">
+                <div class="form-group">
+                    <label><i class="fas fa-heading"></i> Email Subject *</label>
+                    <input type="text" id="emailSubject" placeholder="Hello {{name}}, welcome to our service!" required>
+                </div>
+                <div class="template-editor">
+                    <div class="editor-section">
+                        <label><i class="fas fa-code"></i> HTML Body *</label>
+                        <textarea id="emailHtmlBody" placeholder="<h1>Hello {{name}}!</h1><p>Your email: {{email}}</p>"></textarea>
+                    </div>
+                    <div class="editor-section">
+                        <label><i class="fas fa-align-left"></i> Plain Text Body (Optional)</label>
+                        <textarea id="emailTextBody" placeholder="Hello {{name}}! Your email: {{email}}"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Attachments Section -->
+                <div style="margin-top: 30px; padding-top: 30px; border-top: 2px solid var(--border);">
+                    <label style="margin-bottom: 15px; display: block;">
+                        <i class="fas fa-paperclip"></i> Email Attachments
+                    </label>
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <label class="btn btn-primary" style="cursor: pointer; margin: 0;">
+                            <i class="fas fa-file-pdf"></i> Upload PDF
+                            <input type="file" id="attachPdf" accept=".pdf" style="display: none;" onchange="handleAttachmentUpload(event, 'pdf')">
+                        </label>
+                        <label class="btn btn-primary" style="cursor: pointer; margin: 0;">
+                            <i class="fas fa-file-word"></i> Upload Word
+                            <input type="file" id="attachWord" accept=".doc,.docx" style="display: none;" onchange="handleAttachmentUpload(event, 'word')">
+                        </label>
+                        <label class="btn btn-primary" style="cursor: pointer; margin: 0;">
+                            <i class="fas fa-file-image"></i> Upload Image
+                            <input type="file" id="attachImage" accept=".jpg,.jpeg,.png,.gif,.bmp" style="display: none;" onchange="handleAttachmentUpload(event, 'image')">
+                        </label>
+                        <label class="btn btn-primary" style="cursor: pointer; margin: 0;">
+                            <i class="fas fa-file"></i> Upload Any File
+                            <input type="file" id="attachAny" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.bmp,.txt,.xlsx,.xls,.csv" style="display: none;" onchange="handleAttachmentUpload(event, 'any')">
+                        </label>
+                        <button type="button" class="btn btn-secondary" onclick="clearAllAttachments()">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                    <div id="attachmentsList" style="margin-top: 15px;"></div>
+                </div>
+                
+                <button type="button" class="btn btn-success" onclick="saveTemplate()" style="margin-top: 20px;">
+                    <i class="fas fa-save"></i> Save Template
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab 4: Send Emails -->
+        <div class="tab-content" id="tab-3">
+            <h2><i class="fas fa-paper-plane"></i> Send Emails</h2>
+            <div class="card">
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Delay Between Emails (seconds)</label>
+                    <input type="number" id="sendDelay" value="120" min="120" step="1" onchange="validateDelay()">
+                    <small><i class="fas fa-exclamation-triangle"></i> Minimum: 120 seconds (2 minutes) - Required to avoid being marked as spam</small>
+                    <div id="delayWarning" style="color: var(--warning); margin-top: 8px; display: none; padding: 12px; background: rgba(245, 158, 11, 0.1); border-radius: 8px;">
+                        <strong><i class="fas fa-exclamation-circle"></i> Warning:</strong> Delay will be automatically set to minimum 120 seconds if lower value is entered.
+                    </div>
+                </div>
+                <div class="control-buttons">
+                    <button class="btn btn-success" onclick="startSending()" id="startBtn">
+                        <i class="fas fa-play"></i> Start Sending
+                    </button>
+                    <button class="btn btn-warning" onclick="pauseSending()" id="pauseBtn" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="btn btn-danger" onclick="stopSending()" id="stopBtn" disabled>
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                </div>
+            </div>
+            <div class="status-panel">
+                <div class="status-item">
+                    <span><i class="fas fa-info-circle"></i> Status:</span>
+                    <span id="sendStatus" style="color: var(--primary);">Ready</span>
+                </div>
+                <div class="status-item">
+                    <span><i class="fas fa-tasks"></i> Progress:</span>
+                    <span id="sendProgress" style="color: var(--dark);">0 / 0</span>
+                </div>
+                <div class="status-item">
+                    <span><i class="fas fa-check-circle"></i> Sent:</span>
+                    <span id="sentCount" style="color: var(--success);">0</span>
+                </div>
+                <div class="status-item">
+                    <span><i class="fas fa-times-circle"></i> Failed:</span>
+                    <span id="failedCount" style="color: var(--danger);">0</span>
+                </div>
+                <div class="status-item">
+                    <span><i class="fas fa-user"></i> Current Recipient:</span>
+                    <span id="currentRecipient" style="color: var(--gray);">-</span>
+                </div>
+                <div id="errorMessage" class="status-item hidden">
+                    <span><i class="fas fa-exclamation-triangle"></i> Error:</span>
+                    <span id="errorText" style="color: var(--danger);"></span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+            </div>
+        </div>
+
+        <!-- Tab 5: Logs -->
+        <div class="tab-content" id="tab-4">
+            <h2><i class="fas fa-chart-line"></i> Email Logs</h2>
+            <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="loadLogs('sent')">
+                    <i class="fas fa-check"></i> View Sent
+                </button>
+                <button class="btn btn-primary" onclick="loadLogs('failed')">
+                    <i class="fas fa-times"></i> View Failed
+                </button>
+                <button class="btn btn-secondary" onclick="exportLogs('all')">
+                    <i class="fas fa-download"></i> Export All Logs
+                </button>
+                <button class="btn btn-secondary" onclick="exportLogs('sent')">
+                    <i class="fas fa-download"></i> Export Sent
+                </button>
+                <button class="btn btn-secondary" onclick="exportLogs('failed')">
+                    <i class="fas fa-download"></i> Export Failed
+                </button>
+            </div>
+            <div id="logsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function switchTab(index) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            contents.forEach((content, i) => {
+                if (i === index) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+
+            // Load data when switching to certain tabs
+            if (index === 0) {
+                loadEmailData(); // Load current email data when switching to import tab
+            } else if (index === 1) {
+                loadSMTPConfig();
+            } else if (index === 2) {
+                loadTemplate();
+                loadAttachmentsList();
+            } else if (index === 4) {
+                loadLogs('sent');
+            }
+        }
+
+        // File upload
+        async function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const statusDiv = document.getElementById('uploadStatus');
+            statusDiv.innerHTML = '<div class="alert alert-info"><i class="fas fa-spinner fa-spin"></i> Uploading and parsing file...</div>';
+
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    let message = `<div class="alert alert-success"><i class="fas fa-check-circle"></i> Successfully loaded ${data.added || data.count} record(s)!`;
+                    if (data.count && data.count > (data.added || data.count)) {
+                        message += ` (Total: ${data.count} records)`;
+                    }
+                    message += `</div>`;
+                    statusDiv.innerHTML = message;
+                    // Reload all data to show merged view
+                    loadEmailData();
+                } else {
+                    statusDiv.innerHTML = `<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> ${data.error}</div>`;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Error: ${error.message}</div>`;
+            }
+        }
+
+        function displayPreview(data, columns) {
+            if (!data || data.length === 0) {
+                document.getElementById('previewContainer').classList.add('hidden');
+                return;
+            }
+            
+            const container = document.getElementById('previewContainer');
+            const table = document.getElementById('previewTable');
+            const totalRecords = document.getElementById('totalRecords');
+            
+            if (!container || !table) {
+                console.error('Preview container or table not found');
+                return;
+            }
+            
+            container.classList.remove('hidden');
+            
+            // Get all unique columns from data
+            const allColumns = new Set();
+            data.forEach(row => {
+                if (row && typeof row === 'object') {
+                    Object.keys(row).forEach(key => allColumns.add(key));
+                }
+            });
+            const finalColumns = columns && columns.length > 0 ? columns : Array.from(allColumns);
+            
+            // Ensure email and name columns exist
+            if (!finalColumns.includes('email')) finalColumns.unshift('email');
+            if (!finalColumns.includes('name') && allColumns.has('name')) {
+                const nameIndex = finalColumns.indexOf('email') + 1;
+                finalColumns.splice(nameIndex, 0, 'name');
+            }
+            
+            // Create table header
+            let html = '<thead><tr>';
+            finalColumns.forEach(col => {
+                html += `<th>${col}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+            
+            // Create table rows
+            data.forEach(row => {
+                if (row && typeof row === 'object') {
+                    html += '<tr>';
+                    finalColumns.forEach(col => {
+                        html += `<td>${row[col] || ''}</td>`;
+                    });
+                    html += '</tr>';
+                }
+            });
+            html += '</tbody>';
+            
+            table.innerHTML = html;
+            if (totalRecords) {
+                totalRecords.textContent = `${data.length} record${data.length !== 1 ? 's' : ''}`;
+            }
+        }
+
+        async function loadEmailData() {
+            try {
+                const response = await fetch('/api/emails/list');
+                const data = await response.json();
+                
+                if (data.count > 0 && data.data && data.data.length > 0) {
+                    // Get columns from data
+                    const columns = Object.keys(data.data[0]);
+                    displayPreview(data.data, columns);
+                } else {
+                    // Hide preview if no data
+                    const container = document.getElementById('previewContainer');
+                    if (container) {
+                        container.classList.add('hidden');
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading email data:', error);
+            }
+        }
+
+        // SMTP Configuration
+        async function loadSMTPConfig() {
+            try {
+                const response = await fetch('/api/smtp/load');
+                const data = await response.json();
+                
+                if (data.config) {
+                    document.getElementById('smtpHost').value = data.config.host || '';
+                    document.getElementById('smtpPort').value = data.config.port || '';
+                    document.getElementById('smtpUsername').value = data.config.username || '';
+                    document.getElementById('smtpPassword').value = data.config.password || '';
+                    document.getElementById('smtpEncryption').value = data.config.encryption || 'TLS';
+                    document.getElementById('imapHost').value = data.config.imap_host || '';
+                }
+            } catch (error) {
+                console.error('Error loading SMTP config:', error);
+            }
+        }
+
+        async function saveSMTPConfig() {
+            const config = {
+                host: document.getElementById('smtpHost').value,
+                port: document.getElementById('smtpPort').value,
+                username: document.getElementById('smtpUsername').value,
+                password: document.getElementById('smtpPassword').value,
+                encryption: document.getElementById('smtpEncryption').value,
+                imap_host: document.getElementById('imapHost').value
+            };
+
+            try {
+                const response = await fetch('/api/smtp/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(config)
+                });
+
+                const data = await response.json();
+                const alertDiv = document.getElementById('smtpAlert');
+                
+                if (data.success) {
+                    alertDiv.innerHTML = '<div class="alert alert-success"><i class="fas fa-check-circle"></i> Configuration saved successfully!</div>';
+                } else {
+                    alertDiv.innerHTML = `<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> ${data.error}</div>`;
+                }
+            } catch (error) {
+                document.getElementById('smtpAlert').innerHTML = `<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testSMTPConnection() {
+            const config = {
+                host: document.getElementById('smtpHost').value,
+                port: document.getElementById('smtpPort').value,
+                username: document.getElementById('smtpUsername').value,
+                password: document.getElementById('smtpPassword').value,
+                encryption: document.getElementById('smtpEncryption').value
+            };
+
+            const alertDiv = document.getElementById('smtpAlert');
+            alertDiv.innerHTML = '<div class="alert alert-info"><i class="fas fa-spinner fa-spin"></i> Testing connection...</div>';
+
+            try {
+                const response = await fetch('/api/smtp/test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(config)
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    alertDiv.innerHTML = '<div class="alert alert-success"><i class="fas fa-check-circle"></i> Connection successful!</div>';
+                } else {
+                    alertDiv.innerHTML = `<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Connection failed: ${data.error}</div>`;
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Error: ${error.message}</div>`;
+            }
+        }
+
+        async function sendTestEmail() {
+            const testEmailsInput = document.getElementById('testEmails').value.trim();
+            
+            if (!testEmailsInput) {
+                document.getElementById('smtpAlert').innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Please enter at least one test email address</div>';
+                return;
+            }
+
+            const emails = testEmailsInput.split(',').map(e => e.trim()).filter(e => e);
+            
+            if (emails.length === 0) {
+                document.getElementById('smtpAlert').innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Please enter valid email addresses</div>';
+                return;
+            }
+
+            const config = {
+                host: document.getElementById('smtpHost').value,
+                port: document.getElementById('smtpPort').value,
+                username: document.getElementById('smtpUsername').value,
+                password: document.getElementById('smtpPassword').value,
+                encryption: document.getElementById('smtpEncryption').value
+            };
+
+            const alertDiv = document.getElementById('smtpAlert');
+            alertDiv.innerHTML = `<div class="alert alert-info"><i class="fas fa-spinner fa-spin"></i> Sending test emails to ${emails.length} recipient(s)...</div>`;
+
+            try {
+                const response = await fetch('/api/smtp/send-test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        config: config,
+                        emails: emails
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    let resultsHtml = '<div class="alert alert-success">';
+                    resultsHtml += `<i class="fas fa-check-circle"></i> ${data.message}</div>`;
+                    
+                    if (data.results && data.results.length > 0) {
+                        resultsHtml += '<div style="margin-top: 15px;"><strong>Results:</strong><ul style="margin-top: 10px; list-style: none; padding: 0;">';
+                        data.results.forEach(result => {
+                            if (result.success) {
+                                resultsHtml += `<li style="color: var(--success); margin: 8px 0;"><i class="fas fa-check"></i> ${result.email} - Sent successfully</li>`;
+                            } else {
+                                resultsHtml += `<li style="color: var(--danger); margin: 8px 0;"><i class="fas fa-times"></i> ${result.email} - Failed: ${result.error}</li>`;
+                            }
+                        });
+                        resultsHtml += '</ul></div>';
+                    }
+                    
+                    alertDiv.innerHTML = resultsHtml;
+                } else {
+                    alertDiv.innerHTML = `<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> ${data.error}</div>`;
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Error: ${error.message}</div>`;
+            }
+        }
+
+        // Template
+        async function loadTemplate() {
+            try {
+                const response = await fetch('/api/template/load');
+                const data = await response.json();
+                
+                if (data.template) {
+                    document.getElementById('emailSubject').value = data.template.subject || '';
+                    document.getElementById('emailHtmlBody').value = data.template.html_body || '';
+                    document.getElementById('emailTextBody').value = data.template.text_body || '';
+                }
+            } catch (error) {
+                console.error('Error loading template:', error);
+            }
+        }
+
+        async function saveTemplate() {
+            const template = {
+                subject: document.getElementById('emailSubject').value,
+                html_body: document.getElementById('emailHtmlBody').value,
+                text_body: document.getElementById('emailTextBody').value
+            };
+
+            try {
+                const response = await fetch('/api/template/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(template)
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert('✅ Template saved successfully!');
+                } else {
+                    alert('❌ Error saving template: ' + data.error);
+                }
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        // Sending
+        let statusInterval = null;
+
+        async function startSending() {
+            const delayInput = document.getElementById('sendDelay');
+            let delay = parseFloat(delayInput.value) || 120;
+            
+            // Enforce minimum 120 seconds
+            if (delay < 120) {
+                delay = 120;
+                delayInput.value = 120;
+                alert('Minimum delay is 120 seconds (2 minutes). Value has been adjusted.');
+            }
+
+            try {
+                const response = await fetch('/api/send/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ delay })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('startBtn').disabled = true;
+                    document.getElementById('pauseBtn').disabled = false;
+                    document.getElementById('stopBtn').disabled = false;
+                    document.getElementById('sendStatus').textContent = 'Sending...';
+                    
+                    // Start polling status
+                    statusInterval = setInterval(updateSendStatus, 1000);
+                } else {
+                    alert('❌ Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        async function pauseSending() {
+            try {
+                await fetch('/api/send/pause', { method: 'POST' });
+                document.getElementById('sendStatus').textContent = 'Paused';
+                document.getElementById('pauseBtn').disabled = true;
+            } catch (error) {
+                console.error('Error pausing:', error);
+            }
+        }
+
+        async function resumeSending() {
+            try {
+                await fetch('/api/send/resume', { method: 'POST' });
+                document.getElementById('sendStatus').textContent = 'Sending...';
+                document.getElementById('pauseBtn').disabled = false;
+            } catch (error) {
+                console.error('Error resuming:', error);
+            }
+        }
+
+        async function stopSending() {
+            try {
+                await fetch('/api/send/stop', { method: 'POST' });
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('pauseBtn').disabled = true;
+                document.getElementById('stopBtn').disabled = true;
+                document.getElementById('sendStatus').textContent = 'Stopped';
+                
+                if (statusInterval) {
+                    clearInterval(statusInterval);
+                    statusInterval = null;
+                }
+                
+                updateSendStatus();
+            } catch (error) {
+                console.error('Error stopping:', error);
+            }
+        }
+
+        async function updateSendStatus() {
+            try {
+                const response = await fetch('/api/send/status');
+                const data = await response.json();
+                
+                document.getElementById('sentCount').textContent = data.sent_count || 0;
+                document.getElementById('failedCount').textContent = data.failed_count || 0;
+                document.getElementById('currentRecipient').textContent = data.current_recipient || '-';
+                
+                const total = data.total_count || 0;
+                const current = data.current_index + 1 || 0;
+                document.getElementById('sendProgress').textContent = `${current} / ${total}`;
+                
+                if (total > 0) {
+                    const percentage = (current / total) * 100;
+                    document.getElementById('progressFill').style.width = percentage + '%';
+                    document.getElementById('progressFill').textContent = Math.round(percentage) + '%';
+                }
+                
+                if (data.error_message) {
+                    document.getElementById('errorMessage').classList.remove('hidden');
+                    document.getElementById('errorText').textContent = data.error_message;
+                } else {
+                    document.getElementById('errorMessage').classList.add('hidden');
+                }
+                
+                if (!data.is_running) {
+                    document.getElementById('startBtn').disabled = false;
+                    document.getElementById('pauseBtn').disabled = true;
+                    document.getElementById('stopBtn').disabled = true;
+                    document.getElementById('sendStatus').textContent = 'Completed';
+                    
+                    if (statusInterval) {
+                        clearInterval(statusInterval);
+                        statusInterval = null;
+                    }
+                } else if (data.is_paused) {
+                    document.getElementById('sendStatus').textContent = 'Paused';
+                    document.getElementById('pauseBtn').textContent = '▶ Resume';
+                    document.getElementById('pauseBtn').onclick = resumeSending;
+                } else {
+                    document.getElementById('sendStatus').textContent = 'Sending...';
+                    document.getElementById('pauseBtn').innerHTML = '<i class="fas fa-pause"></i> Pause';
+                    document.getElementById('pauseBtn').onclick = pauseSending;
+                }
+            } catch (error) {
+                console.error('Error updating status:', error);
+            }
+        }
+
+        // Logs
+        async function loadLogs(type) {
+            try {
+                const response = await fetch(`/api/logs/${type}`);
+                const data = await response.json();
+                
+                const container = document.getElementById('logsContainer');
+                
+                if (!data.logs || data.logs.length === 0) {
+                    container.innerHTML = '<div class="alert alert-info"><i class="fas fa-info-circle"></i> No logs found.</div>';
+                    return;
+                }
+                
+                let html = `<div class="card"><h3 style="margin-bottom: 20px;">${type === 'sent' ? 'Sent' : 'Failed'} Emails (${data.logs.length})</h3>`;
+                html += '<table class="logs-table"><thead><tr>';
+                html += '<th>Timestamp</th><th>Email</th><th>Name</th>';
+                if (type === 'failed') {
+                    html += '<th>Error</th>';
+                }
+                html += '</tr></thead><tbody>';
+                
+                data.logs.forEach(log => {
+                    html += '<tr>';
+                    html += `<td>${log.timestamp || ''}</td>`;
+                    html += `<td>${log.email || ''}</td>`;
+                    html += `<td>${log.name || ''}</td>`;
+                    if (type === 'failed') {
+                        html += `<td><span class="badge badge-error">${log.error || ''}</span></td>`;
+                    }
+                    html += '</tr>';
+                });
+                
+                html += '</tbody></table></div>';
+                container.innerHTML = html;
+            } catch (error) {
+                document.getElementById('logsContainer').innerHTML = `<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Error loading logs: ${error.message}</div>`;
+            }
+        }
+
+        function exportLogs(type) {
+            window.location.href = `/api/logs/export?type=${type}`;
+        }
+
+        // Validate delay input
+        function validateDelay() {
+            const delayInput = document.getElementById('sendDelay');
+            const warningDiv = document.getElementById('delayWarning');
+            const delay = parseFloat(delayInput.value) || 120;
+            
+            if (delay < 120) {
+                warningDiv.style.display = 'block';
+                delayInput.style.borderColor = 'var(--warning)';
+            } else {
+                warningDiv.style.display = 'none';
+                delayInput.style.borderColor = 'var(--border)';
+            }
+        }
+
+        // Attachments
+        async function handleAttachmentUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/api/attachments/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    loadAttachmentsList();
+                    // Show success message
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-success';
+                    alertDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${data.filename} uploaded successfully!`;
+                    document.getElementById('attachmentsList').parentElement.insertBefore(alertDiv, document.getElementById('attachmentsList'));
+                    setTimeout(() => alertDiv.remove(), 3000);
+                } else {
+                    alert('❌ Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+            
+            // Reset input
+            event.target.value = '';
+        }
+
+        async function loadAttachmentsList() {
+            try {
+                const response = await fetch('/api/attachments/list');
+                const data = await response.json();
+                
+                const container = document.getElementById('attachmentsList');
+                
+                if (!data.attachments || data.attachments.length === 0) {
+                    container.innerHTML = '<p style="color: var(--gray); font-style: italic;">No attachments added</p>';
+                    return;
+                }
+                
+                let html = '<div style="display: grid; gap: 10px;">';
+                data.attachments.forEach(att => {
+                    const icon = att.filename.endsWith('.pdf') ? 'fa-file-pdf' :
+                                att.filename.match(/\.(doc|docx)$/i) ? 'fa-file-word' :
+                                att.filename.match(/\.(jpg|jpeg|png|gif|bmp)$/i) ? 'fa-file-image' :
+                                'fa-file';
+                    const color = att.filename.endsWith('.pdf') ? 'var(--danger)' :
+                                 att.filename.match(/\.(doc|docx)$/i) ? 'var(--primary)' :
+                                 att.filename.match(/\.(jpg|jpeg|png|gif|bmp)$/i) ? 'var(--success)' :
+                                 'var(--gray)';
+                    
+                    html += `
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--light-gray); border-radius: 8px;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <i class="fas ${icon}" style="font-size: 1.5em; color: ${color};"></i>
+                                <div>
+                                    <div style="font-weight: 600;">${att.filename}</div>
+                                    <div style="font-size: 0.85em; color: var(--gray);">${att.size_mb} MB</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-danger" onclick="removeAttachment('${att.filepath}')" style="padding: 8px 16px; font-size: 0.9em;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                container.innerHTML = html;
+            } catch (error) {
+                console.error('Error loading attachments:', error);
+            }
+        }
+
+        async function removeAttachment(filepath) {
+            if (!confirm('Remove this attachment?')) return;
+            
+            try {
+                const response = await fetch('/api/attachments/remove', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ filepath: filepath, delete_file: true })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    loadAttachmentsList();
+                } else {
+                    alert('❌ Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        async function clearAllAttachments() {
+            if (!confirm('Clear all attachments?')) return;
+            
+            try {
+                const response = await fetch('/api/attachments/clear', {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    loadAttachmentsList();
+                } else {
+                    alert('❌ Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSMTPConfig();
+            loadTemplate();
+            validateDelay();
+            loadAttachmentsList();
+        });
+    </script>
+</body>
+</html>
